@@ -514,3 +514,32 @@ async function deleteTranscript(id) {
 
 // Load history when the dashboard opens
 loadHistory();
+
+function downloadTranscript() {
+    const text = document.getElementById("transcript").value.trim();
+
+    if (!text) {
+        alert("No transcription available to download.");
+        return;
+    }
+
+    const blob = new Blob([text], {
+        type: "text/plain;charset=utf-8"
+    });
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    const timestamp = new Date()
+        .toISOString()
+        .replace(/[:.]/g, "-");
+
+    link.href = url;
+    link.download = `transcript_${timestamp}.txt`;
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
