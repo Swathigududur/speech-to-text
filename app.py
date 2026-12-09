@@ -26,19 +26,33 @@ def home():
     return render_template("index.html")
 
 
+
 @app.route("/test-db")
 def test_db():
-    connection = get_connection()
+    try:
+        connection = get_connection()
 
-    if connection:
-        connection.close()
+        if connection:
+            connection.close()
+
+            return jsonify({
+                "status": "success",
+                "message": "Database connected successfully!"
+            }), 200
+
         return jsonify({
-            "message": "Python connected to MySQL successfully!"
-        })
+            "status": "error",
+            "message": "Database connection unavailable."
+        }), 503
 
-    return jsonify({
-        "message": "Database connection failed!"
-    }), 500
+    except Exception:
+        app.logger.exception("Database connection failed")
+
+        return jsonify({
+            "status": "error",
+            "message": "Unable to connect to the database."
+        }), 503
+
 
 
 # Send JSON messages to browser
