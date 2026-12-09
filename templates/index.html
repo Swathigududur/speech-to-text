@@ -5,6 +5,65 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Speech to Text Application</title>
 
+/* Responsive layout improvements */
+* {
+    box-sizing: border-box;
+}
+
+.container {
+    width: 100%;
+    max-width: 750px;
+    margin: 20px auto;
+}
+
+/* Smooth button interactions */
+button {
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+button:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+button:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 3px;
+}
+
+/* Better text area handling */
+#transcript {
+    width: 100%;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+/* Mobile-friendly design */
+@media screen and (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    .container {
+        width: 100%;
+        margin: 10px auto;
+        padding: 18px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    button {
+        max-width: 100%;
+        margin: 5px 2px;
+    }
+
+    .history-item {
+        padding: 12px;
+    }
+}
+
     <style>
         body {
             font-family: Arial, sans-serif;
